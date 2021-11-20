@@ -94,7 +94,13 @@ characters(centaurea)
 
 viewMorphodata(centaurea)
 ```
+-------
+#### Notes:  
+1: If the **population level is missing or inapplicable** (e.g. more than one individual only in some populations and/or very low number of individuals per population), copy the values from the "ID" column to the "Population" column. This will allow analysing such data by most methods except analyses considering the population level.
 
+2: **The morphological characters** can be quantitative, binary (coded as 0/1), or multi-state ordered categorical (semiquantitative, rank-ordered) characters (e.g. 1 = small, 2 = medium, 3 = large, where change from state 1 to 3 is more costly than change from 1 to 2). By contrast, unordered categorical (qualitative, nominal) characters (e.g. describing colour: 1 = red, 2 = green, 3 = blue) are not applicable in most analyses (e.g. principal component or discriminant analyses). If there is a reason to include such unordered multistate characters, these characters either have to be coded as binary characters as follows: redFlowers (0/1), greenFlowers (0/1), blueFlowers (0/1), or, in some cases, coefficients for mixed data (e.g. the Gower coefficient) should be used.
+
+3: **Example dataset** in txt and xlsx formats are stored in the "extdata" directory of the MorphoTools2 package installation directory. To find the path to the package location run `system.file("extdata", package = "MorphoTools2")`.
 
 ## Assessing normality of data
 
@@ -330,7 +336,7 @@ There is a warning that the values of some characters are NA. How to deal with m
 
 Missing values are not accepted in the majority of morphological analyses. The decision what to do with missing values is on the user. There are two options: remove or replace. However, before doing anything else, let us have a look at the descriptive statistic about missing data, using the `missingCharactersTable()` and `missingSamplesTable()` functions. The amount of missing data can be summarized at various levels, namely `"taxon"`, populations (`"pop"`), or individuals (`"indiv"`). 
 
-```{r echo = TRUE, eval=TRUE}
+```r
 # For demonstration only. Not all populations are displayed.
 missingCharactersTable(centaurea, level = "pop")
 #>    Population Taxon  N missing.percentage missing.values
@@ -361,43 +367,22 @@ missingSamplesTable(centaurea, level = "pop")
 #> 1        BABU 20  0  0  0  0  0  0  0 0.20                0.03               4
 #> 2         BOL 20  0  0  0  0  0  0  0 0.75                0.09              15
 #> 3         BUK 20  0  0  0  0  0  0  0 0.00                0.00               0
-#> 4 CZLE 20 0 0 0 0 0 0 0 0.50 0.06 10
-#> 5 DEB 20 0 0 0 0 0 0 0 0.00 0.00 0
-#> 6 DOM 12 0 0 0 0 0 0 0 0.42 0.05 5
-#> 7 DUB 20 0 0 0 0 0 0 0 0.50 0.06 10
-#> 8 KOT 20 0 0 0 0 0 0 0 0.00 0.00 0
-#> 9 KOZH 20 0 0 0 0 0 0 0 0.95 0.12 19
-#> 10 LES 20 0 0 0 0 0 0 0 0.00 0.00 0
-#> 11 LIP 20 0 0 0 0 0 0 0 1.00 0.12 20
-#> 12 NEJ 20 0 0 0 0 0 0 0 0.05 0.01 1
-#> 13 PREL 20 0 0 0 0 0 0 0 1.00 0.12 20
-#> 14 RTE 20 0 0 0 0 0 0 0 0.60 0.07 12
-#> 15 RUS 20 0 0 0 0 0 0 0 0.00 0.00 0
-#> 16 STCV 20 0 0 0 0 0 0 0 0.70 0.09 14
-#> 17 VIT 20 0 0 0 0 0 0 0 0.30 0.04 6
-#> 18 VOL 20 0 0 0 0 0 0 0 0.10 0.01 2
-
-#> 8 KOT 20 0 0 0 0 0 0 0 0.00 0.00 0
-#> 9 KOZH 20 0 0 0 0 0 0 0 0.95 0.12 19
-#> 10 LES 20 0 0 0 0 0 0 0 0.00 0.00 0
-#> 11 LIP 20 0 0 0 0 0 0 0 1.00 0.12 20
-#> 12 NEJ 20 0 0 0 0 0 0 0 0.05 0.01 1
-#> 13 PREL 20 0 0 0 0 0 0 0 1.00 0.12 20
-#> 14 RTE 20 0 0 0 0 0 0 0 0.60 0.07 
-
-#> 1 BABU 20 0 0 0 0 0 0 0 0.20 0.03 4
-#> 2 BOL 20 0 0 0 0 0 0 0 0.75 0.09 15
-#> 3 BUK 20 0 0 0 0 0 0 0 0.00 0.00 0
-#> 4 CZLE 20 0 0 0 0 0 0 0 0.50 0.06 10
-#> 5 DEB 20 0 0 0 0 0 0 0 0.00 0.00 0
-
+#> 4        CZLE 20  0  0  0  0  0  0  0 0.50                0.06              10
+#> 5         DEB 20  0  0  0  0  0  0  0 0.00                0.00               0
+#> 6         DOM 12  0  0  0  0  0  0  0 0.42                0.05               5
+#> 7         DUB 20  0  0  0  0  0  0  0 0.50                0.06              10
+#> 8         KOT 20  0  0  0  0  0  0  0 0.00                0.00               0
+#> 9        KOZH 20  0  0  0  0  0  0  0 0.95                0.12              19
+#> 10        LES 20  0  0  0  0  0  0  0 0.00                0.00               0
+#> 11        LIP 20  0  0  0  0  0  0  0 1.00                0.12              20
+#> 12        NEJ 20  0  0  0  0  0  0  0 0.05                0.01               1
+#> 13       PREL 20  0  0  0  0  0  0  0 1.00                0.12              20
+#> 14        RTE 20  0  0  0  0  0  0  0 0.60                0.07              12
+#> 15        RUS 20  0  0  0  0  0  0  0 0.00                0.00               0
+#> 16       STCV 20  0  0  0  0  0  0  0 0.70                0.09              14
+#> 17        VIT 20  0  0  0  0  0  0  0 0.30                0.04               6
+#> 18        VOL 20  0  0  0  0  0  0  0 0.10                0.01               2
 ```
-
-```{r include = FALSE}
-data("centaurea")
-options(max.print = 60)
-```
-
 
 As indicated by the warnings above, populations LIP and PREL have the highest percentages of missing values in morphological characters (16%; 80 values per population are missing). The latter table shows that the characters AL, AW, ALW and AP are completely missing in these populations and 95% samples of population KOZH lack values of these characters.
 
@@ -447,10 +432,4 @@ After examining the normality of distribution of each character, confirming that
 
 
 
--------
-### Notes:  
-1: If the **population level is missing or inapplicable** (e.g. more than one individual only in some populations and/or very low number of individuals per population), copy the values from the "ID" column to the "Population" column. This will allow analysing such data by most methods except analyses considering the population level.
 
-2: **The morphological characters** can be quantitative, binary (coded as 0/1), or multi-state ordered categorical (semiquantitative, rank-ordered) characters (e.g. 1 = small, 2 = medium, 3 = large, where change from state 1 to 3 is more costly than change from 1 to 2). By contrast, unordered categorical (qualitative, nominal) characters (e.g. describing colour: 1 = red, 2 = green, 3 = blue) are not applicable in most analyses (e.g. principal component or discriminant analyses). If there is a reason to include such unordered multistate characters, these characters either have to be coded as binary characters as follows: redFlowers (0/1), greenFlowers (0/1), blueFlowers (0/1), or, in some cases, coefficients for mixed data (e.g. the Gower coefficient) should be used.
-
-3: **Example dataset** in txt and xlsx formats are stored in the "extdata" directory of the MorphoTools2 package installation directory. To find the path to the package location run `system.file("extdata", package = "MorphoTools2")`.
