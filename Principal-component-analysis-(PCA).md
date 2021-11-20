@@ -87,7 +87,8 @@ For more precise control of labels and the legend, or adding elements to the plo
 ```r
 pca.pops = pca.calc(pops)
 plotPoints(pca.pops, col = c("blue","green","red","orange"), pch=c(8,17,20,18), legend = FALSE, labels = FALSE)
-plotAddLabels.points(pca.pops, labels=c("PROS","SOK","KASH","BOL","KRO","DUB", "MIL","CERM","DOM","KOZH","KOT"), include=FALSE, pos=4, cex=0.7)
+plotAddLabels.points(pca.pops, labels=c("PROS","SOK","KASH","BOL","KRO","DUB", "MIL","CERM","DOM","KOZH","KOT"), 
+                                                                     include=FALSE, pos=4, cex=0.7)
 plotAddLabels.points(pca.pops, labels=c("PROS","SOK","KASH","BOL","CERM","DOM"), pos = 2, cex = 0.7)
 ```
 
@@ -108,7 +109,8 @@ plotAddLabels.characters(pca.pops,labels=c("IW","SFT"),pos=2,offset=0.7)
 
 ```r
 plotPoints(pca.centaurea, col = c("blue","green","red","orange"), cex = 0.5)
-plotAddLegend(pca.centaurea, col = c("blue","green","red","orange"), x = "bottomright", cex = 0.8, box.type = "n", ncol = 2)
+plotAddLegend(pca.centaurea, col = c("blue","green","red","orange"), x = "bottomright", cex = 0.8, 
+                                                                    box.type = "n", ncol = 2)
 
 # Semi-transparent spiders
 plotAddSpiders(pca.centaurea, col=c(rgb(0,0,255, max=255, alpha=50), # blue
@@ -139,7 +141,8 @@ plotAddSpiders(pca.centaurea, col=c(NA,NA,NA,rgb(255,102,0,max=255,alpha=100)))
 
 ```r
 plotPoints(pca.centaurea, col = c("blue","green","red","orange"), cex = 0.7)
-plotAddLegend(pca.centaurea, col = c("blue","green","red","orange"), x = "bottomright", pt.cex = 1.3, box.type = "n", ncol = 2)
+plotAddLegend(pca.centaurea, col = c("blue","green","red","orange"), x = "bottomright", pt.cex = 1.3,
+                                                                       box.type = "n", ncol = 2)
 
 plotAddEllipses(pca.centaurea, col = c("blue","green","red","orange"), lwd = 2)
 ```
