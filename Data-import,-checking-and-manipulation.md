@@ -48,14 +48,49 @@ The dataset now exists as a `morphodata` object in R. The `morphodata` object, l
 
 ```r
 summary(centaurea)
+#> Object of class 'morphodata'
+#> - contains 33 populations
+#> - contains 4 taxa (defined groups)
+#>
+#> Populations: BABL, BABU, BOL, BRT, BUK, CERM, CERV, CZLE, DEB, DOM, DUB, HVLT, KASH,
+#> KOT, KOZH, KRO, LES, LIP, MIL, NEJ, NSED, OLE1, OLE2, PREL, PRIS, PROS, RTE, RUS,
+#> SOK, STCV, STGH, VIT, VOL
+#> Taxa (defined groups): hybr, ph, ps, st
+
 
 samples(centaurea)
+#> [1] "BABL1146" "BABL1147" "BABL1148" "BABL1149" "BABL1150" "BABL1151"
+#> [7] "BABL1152" "BABL1153" "BABL1154" "BABL1155" "BABL1156" "BABL1157"
+#> [13] "BABL1158" "BABL1159" "BABL1164" "BABL1165" "BABL1166" "BABL1170"
+#> [19] "BABL1171" "BABL1174" "BABU834" "BABU835" "BABU836" "BABU837"
+#> [25] "BABU838" "BABU839" "BABU840" "BABU841" "BABU842" "BABU843"
+#> [31] "BABU845" "BABU848" "BABU851" "BABU852" "BABU854" "BABU855"
+#> [37] "BABU856" "BABU857" "BABU859" "BABU860" "BOL1176" "BOL1177"
+#> [43] "BOL1178" "BOL1179" "BOL1180" "BOL1181" "BOL1182" "BOL1183"
+#> [49] "BOL1184" "BOL1185" "BOL1186" "BOL1187" "BOL1188" "BOL1189"
+#> [55] "BOL1190" "BOL1191" "BOL1192" "BOL1193" "BOL1194" "BOL1200"
+#> [61] "BRT1773" "BRT1774" "BRT1775" "BRT1778" "BRT1779" "BRT1780"
+#> [67] "BRT1781" "BRT1782" "BRT1783" "BRT1784" "BRT1785" "BRT1788"
+#> [73] "BRT1792" "BRT1794" "BRT1795" "BRT1797" "BRT1798" "BRT1799"
+#> [ reached getOption("max.print") -- omitted 574 entries ]
+
 
 populations(centaurea)
+#> [1] "BABL" "BABU" "BOL" "BRT" "BUK" "CERM" "CERV" "CZLE" "DEB" "DOM"
+#> [11] "DUB" "HVLT" "KASH" "KOT" "KOZH" "KRO" "LES" "LIP" "MIL" "NEJ"
+#> [21] "NSED" "OLE1" "OLE2" "PREL" "PRIS" "PROS" "RTE" "RUS" "SOK" "STCV"
+#> [31] "STGH" "VIT" "VOL"
+
 
 taxa(centaurea)
+#> [1] "hybr" "ph" "ps" "st"
+
 
 characters(centaurea)
+#> [1] "SN" "SF" "ST" "SFT" "LL" "LW" "LLW" "LM" "LBA" "LBS" "LS" "IL"
+#> [13] "IW" "ILW" "CG" "ML" "MW" "MLW" "MF" "IS" "IV" "AL" "AW" "ALW"
+#> [25] "AP"
+
 
 viewMorphodata(centaurea)
 ```
@@ -72,6 +107,24 @@ The normality of distribution of each character at the level of a taxon can be t
 
 ```r
 shapiroWilkTest(centaurea)
+#> hybr                          ph
+#> SN NOT normally distributed   NOT normally distributed 
+#> SF NOT normally distributed   NOT normally distributed 
+#> ST NOT normally distributed   NOT normally distributed 
+#> SFT NOT normally distributed  NOT normally distributed 
+#> LL normally distributed       normally distributed 
+#> LW normally distributed       normally distributed 
+#> LLW normally distributed      NOT normally distributed 
+#> st                            ps
+#> SN normally distributed       NOT normally distributed
+#> SF NOT normally distributed   NOT normally distributed
+#> ST NOT normally distributed   NOT normally distributed
+#> SFT NOT normally distributed  NOT normally distributed
+#> LL NOT normally distributed   NOT normally distributed
+#> LW NOT normally distributed   normally distributed
+#> LLW NOT normally distributed  NOT normally distributed
+#> [ reached 'max' / getOption("max.print") -- omitted 18 rows ]
+
 ```
 
 Because the results are rather extensive (depending on the number of groups and characters), they can be assigned to an object and exported to the clipboard or a file using the `exportRes()` function. This function is designed to export the results in a spreadsheet-like form. If needed, the default decimal separator (`dec`) and column delimiter character (`sep`) can be changed using the respective arguments; see the `exportRes()` function’s documentation for details.  
@@ -222,6 +275,16 @@ Using the argument `format`, the desired output format can be specified. The key
 
 ```r
 descrTaxon(centaurea, format = "($MEAN ± $SD)", decimalPlaces = 2)
+#>   group hybr ph ps st
+#> 1 format (MEAN ± SD) (MEAN ± SD) (MEAN ± SD) (MEAN ± SD)
+#> 2      N             120               160              240              132
+#> 3     SN  (48.32 ± 23.07)  (45.22 ± 17.03)  (49.07 ± 19.13)   (55.47 ± 14.8)
+#> 4     SF   (16.33 ± 9.83)  (20.12 ± 10.21)   (18.85 ± 9.08)    (9.64 ± 7.96)
+#> 5     ST  (64.65 ± 23.13)  (65.34 ± 17.63)  (67.93 ± 20.93)  (65.11 ± 17.17)
+#> 6    SFT    (0.27 ± 0.16)    (0.31 ± 0.14)    (0.29 ± 0.14)     (0.14 ± 0.1)
+#> 7     LL   (10.78 ± 2.56)    (9.92 ± 2.41)   (10.01 ± 2.17)    (8.96 ± 2.32)
+#> [ reached 'max' / getOption("max.print") -- omitted 20 rows ]
+
 ```
 
 The results can be assigned to an object and copied to the clipboard (this fails with extensive datasets) or exported to file, both using the `exportRes()` function.
@@ -239,12 +302,12 @@ Please note that some of the following statistical analyses require that no char
 
 Highly correlated characters (r > |0.95|) should not be used in discriminant analysis, as this can distort the results. The function `cormat()` calculates the correlation coefficients of the characters, be it Pearson’s (default) or Spearman’s (does not require normally distributed data). The results can be exported with the `exportRes()` function. One of the pair of highly correlated characters can be removed from the dataset using the `deleteCharacter()` function, see below.
 
-```{r echo = TRUE, eval=FALSE}
+```r
 correlations.s = cormat(centaurea, method = "spearman")
 exportRes(correlations.s, file = "correlations.spearman.txt")
 ```
 
-Significance tests are usually unnecessary for morphometric analysis. Anyway, if tests are needed, they can be performeed using the `cormatSignifTest()` function.
+Significance tests are usually unnecessary for morphometric analysis. Anyway, if tests are needed, they can be performed using the `cormatSignifTest()` function.
 
 ```{r echo = TRUE, eval=FALSE}
 correlations.s.signifTest = cormatSignifTest(centaurea, method = "spearman")
@@ -254,20 +317,10 @@ correlations.s.signifTest = cormatSignifTest(centaurea, method = "spearman")
 
 To simplify the overall structure, especially with large datasets, using populations instead of individuals can be considered. This means that each population will be represented by averages of the individuals' values. Missing values will be ignored.
 
-```{r echo = FALSE, eval = TRUE}
-populOTU <-function(object, crossval="indiv"){
-cat("Warning: Unable to calculate the means of characters AL AW ALW AP in
-populations LIP PREL. Values are NA.")
-}
-```
-```{r echo = TRUE, eval=TRUE}
+```r
 pops = populOTU(centaurea)
-```
-```{r echo = FALSE, eval = TRUE}
-rm(populOTU)
-```
-```{r echo = FALSE, eval=TRUE, warning=FALSE}
-pops = populOTU(centaurea)
+#> Warning: Unable to calculate the means of characters AL AW ALW AP in
+#> populations LIP PREL. Values are NA.
 ```
 
 There is a warning that the values of some characters are NA. How to deal with missing data is discussed in the following section.
@@ -275,26 +328,69 @@ There is a warning that the values of some characters are NA. How to deal with m
 
 ## Missing data
 
-Missing values are not accepted in the majority of morphological analyses. The decision what to do with missing values is on the user. There are two options: remove or replace. However, before doing anything else, let us have a look at the descriptive statistic about missing data, using the `missingCharactersTable()` and `missingSamplesTable()` functions. The amount of missing data can be summarized at various levels, namely "`taxon`", populations ("`pop`"), or individuals ("`indiv`"). 
+Missing values are not accepted in the majority of morphological analyses. The decision what to do with missing values is on the user. There are two options: remove or replace. However, before doing anything else, let us have a look at the descriptive statistic about missing data, using the `missingCharactersTable()` and `missingSamplesTable()` functions. The amount of missing data can be summarized at various levels, namely `"taxon"`, populations (`"pop"`), or individuals (`"indiv"`). 
 
-```{r include = FALSE}
-options(max.print = 800)
-centaurea = deletePopulation(centaurea, populationName = c("BRT", "CERV", "HVLT", "KASH", "KRO", "MIL", "NSED", "CERM", "BABL", "OLE1", "OLE2", "PRIS", "PROS", "SOK", "STGH"))
-# centaurea = deleteCharacter(centaurea, characterName = c("SF", "ST", "IW", "ILW", "MW", "MLW", "AL", "ALW"))
-```
 ```{r echo = TRUE, eval=TRUE}
 # For demonstration only. Not all populations are displayed.
 missingCharactersTable(centaurea, level = "pop")
+#>    Population Taxon  N missing.percentage missing.values
+#> 1        BABU  hybr 20               0.03             16
+#> 2         BOL    ps 20               0.12             60
+#> 3         BUK    ph 20               0.00              0
+#> 4        CZLE    ps 20               0.08             40
+#> 5         DEB  hybr 20               0.00              0
+#> 6         DOM    st 12               0.07             20
+#> 7         DUB    st 20               0.08             40
+#> 8         KOT    ph 20               0.00              0
+#> 9        KOZH  hybr 20               0.15             76
+#> 10        LES    st 20               0.00              0
+#> 11        LIP    st 20               0.16             80
+#> 12        NEJ    ph 20               0.01              4
+#> 13       PREL    st 20               0.16             80
+#> 14        RTE  hybr 20               0.09             47
+#> 15        RUS  hybr 20               0.00              0
+#> 16       STCV    ph 20               0.11             56
+#> 17        VIT  hybr 20               0.05             24
+#> 18        VOL    st 20               0.02              8
 ```
 
-```{r include = FALSE}
-centaurea$data = centaurea$data[-seq(4,10,1)]
-centaurea = deleteCharacter(centaurea, characterName = c("SF", "ST", "IW", "ILW", "MW", "MLW", "AL", "ALW", "AW", "IL"))
-```
-
-```{r echo = TRUE, eval = TRUE}
+```r
 # For demonstration purposes only. Only a subset of data is displayed.
 missingSamplesTable(centaurea, level = "pop")
+#>    Population  N SN LS CG ML MF IS IV   AP  missing.percentage  missing.values
+#> 1        BABU 20  0  0  0  0  0  0  0 0.20                0.03               4
+#> 2         BOL 20  0  0  0  0  0  0  0 0.75                0.09              15
+#> 3         BUK 20  0  0  0  0  0  0  0 0.00                0.00               0
+#> 4 CZLE 20 0 0 0 0 0 0 0 0.50 0.06 10
+#> 5 DEB 20 0 0 0 0 0 0 0 0.00 0.00 0
+#> 6 DOM 12 0 0 0 0 0 0 0 0.42 0.05 5
+#> 7 DUB 20 0 0 0 0 0 0 0 0.50 0.06 10
+#> 8 KOT 20 0 0 0 0 0 0 0 0.00 0.00 0
+#> 9 KOZH 20 0 0 0 0 0 0 0 0.95 0.12 19
+#> 10 LES 20 0 0 0 0 0 0 0 0.00 0.00 0
+#> 11 LIP 20 0 0 0 0 0 0 0 1.00 0.12 20
+#> 12 NEJ 20 0 0 0 0 0 0 0 0.05 0.01 1
+#> 13 PREL 20 0 0 0 0 0 0 0 1.00 0.12 20
+#> 14 RTE 20 0 0 0 0 0 0 0 0.60 0.07 12
+#> 15 RUS 20 0 0 0 0 0 0 0 0.00 0.00 0
+#> 16 STCV 20 0 0 0 0 0 0 0 0.70 0.09 14
+#> 17 VIT 20 0 0 0 0 0 0 0 0.30 0.04 6
+#> 18 VOL 20 0 0 0 0 0 0 0 0.10 0.01 2
+
+#> 8 KOT 20 0 0 0 0 0 0 0 0.00 0.00 0
+#> 9 KOZH 20 0 0 0 0 0 0 0 0.95 0.12 19
+#> 10 LES 20 0 0 0 0 0 0 0 0.00 0.00 0
+#> 11 LIP 20 0 0 0 0 0 0 0 1.00 0.12 20
+#> 12 NEJ 20 0 0 0 0 0 0 0 0.05 0.01 1
+#> 13 PREL 20 0 0 0 0 0 0 0 1.00 0.12 20
+#> 14 RTE 20 0 0 0 0 0 0 0 0.60 0.07 
+
+#> 1 BABU 20 0 0 0 0 0 0 0 0.20 0.03 4
+#> 2 BOL 20 0 0 0 0 0 0 0 0.75 0.09 15
+#> 3 BUK 20 0 0 0 0 0 0 0 0.00 0.00 0
+#> 4 CZLE 20 0 0 0 0 0 0 0 0.50 0.06 10
+#> 5 DEB 20 0 0 0 0 0 0 0 0.00 0.00 0
+
 ```
 
 ```{r include = FALSE}
