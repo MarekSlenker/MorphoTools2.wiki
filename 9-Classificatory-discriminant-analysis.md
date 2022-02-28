@@ -233,7 +233,7 @@ The functions `classifSample.lda()`, `classifSample.qda()` and `classifSample.kn
 Let us remove population LES, and pretend that sample LES1116 is a type herbarium specimen of *Centaurea stenolepis* and that we want to quantify its similarity with other populations of the species. To classify LES1116, run the following code:
 
 ```r
-trainingSet = deletePopulation(partialCent, populationName = "LES")
+trainingSet = removePopulation(partialCent, populationName = "LES")
 typeSpecimen = keepSample(partialCent, "LES1116")
 
 classifSample.lda(typeSpecimen, trainingSet)
