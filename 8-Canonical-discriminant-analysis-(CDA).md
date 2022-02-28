@@ -131,7 +131,7 @@ To gain better insight into the differentiation among the remaining taxa (*C. ps
 
 
 ```r
-stPsHybr = deleteTaxon(centaurea, taxonName = "ph")
+stPsHybr = removeTaxon(centaurea, taxonName = "ph")
 cda.stPsHybr = cda.calc(stPsHybr)
 ```
 ```r
