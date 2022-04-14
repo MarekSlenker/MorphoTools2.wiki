@@ -40,7 +40,7 @@ In general, morphological data can be imported using the `read.morphodata()` fun
 
 
 ```r
-centaurea = read.morphodata(file = "<PATH TO centaurea.txt>", dec = ".", sep = "\t")
+centaurea = read.morphodata(file = "<PATH>centaurea.txt", dec = ".", sep = "\t")
 centaurea = read.morphodata(file = "clipboard")
 ```
 
